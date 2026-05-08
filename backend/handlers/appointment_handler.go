@@ -10,12 +10,18 @@ import (
 )
 
 type AppointmentHandler struct {
-	service *services.AppointmentService
+	service AppointmentService
 }
 
 func NewAppointmentHandler() *AppointmentHandler {
 	return &AppointmentHandler{
 		service: services.NewAppointmentService(),
+	}
+}
+
+func NewAppointmentHandlerWithService(svc AppointmentService) *AppointmentHandler {
+	return &AppointmentHandler{
+		service: svc,
 	}
 }
 

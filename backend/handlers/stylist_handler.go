@@ -10,12 +10,18 @@ import (
 )
 
 type StylistHandler struct {
-	service *services.StylistService
+	service StylistService
 }
 
 func NewStylistHandler() *StylistHandler {
 	return &StylistHandler{
 		service: services.NewStylistService(),
+	}
+}
+
+func NewStylistHandlerWithService(svc StylistService) *StylistHandler {
+	return &StylistHandler{
+		service: svc,
 	}
 }
 
